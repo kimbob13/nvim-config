@@ -1,10 +1,8 @@
 require("util").lazy_file()
 
 local mason = {
-  "williamboman/mason.nvim",
-  config = function()
-    require("mason").setup()
-  end,
+  "mason-org/mason.nvim",
+  opts = {},
 }
 
 local lspconfig = {

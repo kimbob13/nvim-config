@@ -78,8 +78,7 @@ sudo pkg install bear
 - [lazy.nvim](https://github.com/folke/lazy.nvim)
 - [leap.nvim](https://github.com/ggandor/leap.nvim)
 - [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
-- [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim)
-- [mason.nvim](https://github.com/williamboman/mason.nvim)
+- [mason.nvim](https://github.com/mason-org/mason.nvim)
 - [mini.indentscope](https://github.com/echasnovski/mini.indentscope)
 - [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim)
 - [neovim-session-manager](https://github.com/Shatur/neovim-session-manager)
@@ -115,6 +114,12 @@ sudo pkg install bear
 - [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)
 - [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)
 - [vim-repeat](https://github.com/tpope/vim-repeat)
+
+## LSP source preview
+
+- `K` shows the signature and documentation for the symbol under the cursor.
+- `\df` opens the definition in a scrollable floating window. `gpi` opens an implementation when the language server supports that request.
+- The preview closes when you switch away from it with `<C-w>j`, `<C-w>k`, or another window command. You can also close it with `:q` or `<C-w>q`.
 
 ## Language-specific Settings and Remarks.
 ### C
