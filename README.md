@@ -85,7 +85,6 @@ sudo pkg install bear
 - [noice.nvim](https://github.com/folke/noice.nvim)
 - [nvim-autopairs](https://github.com/windwp/nvim-autopairs)
 - [nvim-cmp](https://github.com/hrsh7th/nvim-cmp)
-- [nvim-highlight-colors](https://github.com/brenoprata10/nvim-highlight-colors)
 - [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)
 - [nvim-surround](https://github.com/kylechui/nvim-surround)
 - [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
