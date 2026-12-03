@@ -1,6 +1,6 @@
 return {
   "nvim-telescope/telescope.nvim",
-  event = "VeryLazy",
+  cmd = "Telescope",
   tag = "v0.2.1",
   dependencies = {
     "nvim-lua/plenary.nvim",

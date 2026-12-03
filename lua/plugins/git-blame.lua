@@ -1,6 +1,16 @@
 return {
   "f-person/git-blame.nvim",
-  event = { "BufReadPre", "BufNewFile", "BufWritePre" },
+  cmd = {
+    "GitBlameToggle",
+    "GitBlameEnable",
+    "GitBlameDisable",
+    "GitBlameOpenCommitURL",
+    "GitBlameOpenFileURL",
+    "GitBlameCopySHA",
+    "GitBlameCopyCommitURL",
+    "GitBlameCopyFileURL",
+    "GitBlameCopyPRURL",
+  },
   config = function()
     require("gitblame").setup({
       enabled = false,

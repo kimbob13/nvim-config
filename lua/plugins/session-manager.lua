@@ -1,10 +1,13 @@
 return {
   "Shatur/neovim-session-manager",
-  event = "VeryLazy",
+  cmd = "SessionManager",
   dependencies = { "nvim-lua/plenary.nvim" },
-  opts = {
-    autosave_last_session = false,
-  },
+  opts = function()
+    return {
+      autoload_mode = require("session_manager.config").AutoloadMode.Disabled,
+      autosave_last_session = false,
+    }
+  end,
   config = function(_, opts)
     require("session_manager").setup(opts)
   end,
