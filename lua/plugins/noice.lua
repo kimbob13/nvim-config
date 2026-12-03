@@ -1,6 +1,7 @@
 return {
   "folke/noice.nvim",
-  event = "VeryLazy",
+  event = { "CmdlineEnter", "BufReadPre", "BufNewFile", "BufWritePre" },
+  cmd = "Noice",
   dependencies = {
     "MunifTanjim/nui.nvim",
     "rcarriga/nvim-notify",

@@ -1,6 +1,7 @@
 return {
   "m4xshen/hardtime.nvim",
-  lazy = false,
+  event = { "BufReadPre", "BufNewFile", "BufWritePre" },
+  cmd = "Hardtime",
   dependencies = { "MunifTanjim/nui.nvim" },
   opts = {
     max_count = 10,
