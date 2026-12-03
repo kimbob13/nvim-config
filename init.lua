@@ -28,6 +28,8 @@ set.swapfile = false
 set.backup = false
 set.writebackup = false
 set.updatetime = 200
+set.timeout = true
+set.timeoutlen = 300
 
 -- set.clipboard = "unnamedplus"
 set.grepprg = "rg --vimgrep"
@@ -81,6 +83,7 @@ local opts = {
   },
 }
 require("lazy").setup("plugins", opts)
+require("config.keymaps")
 
 vim.cmd [[colorscheme tokyonight]]
 
