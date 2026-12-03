@@ -1,8 +1,6 @@
-require("util").lazy_file()
-
 return {
   "RRethy/vim-illuminate",
-  event = "LazyFile",
+  event = { "BufReadPre", "BufNewFile", "BufWritePre" },
   opts = {
     providers = {
       "lsp",

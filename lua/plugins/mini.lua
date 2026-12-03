@@ -1,10 +1,8 @@
-require("util").lazy_file()
-
 return {
   {
     "echasnovski/mini.indentscope",
     version = false,
-    event = "LazyFile",
+    event = { "BufReadPre", "BufNewFile", "BufWritePre" },
     config = function()
       require("mini.indentscope").setup()
     end,

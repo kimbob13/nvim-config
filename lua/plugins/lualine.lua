@@ -50,11 +50,9 @@ local function line_numbers()
 end
 
 local navic = require("nvim-navic")
-require("util").lazy_file()
-
 return {
   "nvim-lualine/lualine.nvim",
-  event = "LazyFile",
+  event = { "BufReadPre", "BufNewFile", "BufWritePre" },
   opts = {
     options = {
       theme = "tokyonight",

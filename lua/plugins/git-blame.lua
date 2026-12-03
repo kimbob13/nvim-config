@@ -1,8 +1,6 @@
-require("util").lazy_file()
-
 return {
   "f-person/git-blame.nvim",
-  event = "LazyFile",
+  event = { "BufReadPre", "BufNewFile", "BufWritePre" },
   config = function()
     require("gitblame").setup({
       enabled = false,

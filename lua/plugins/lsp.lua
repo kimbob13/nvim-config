@@ -1,5 +1,3 @@
-require("util").lazy_file()
-
 local mason = {
   "mason-org/mason.nvim",
   opts = {},
@@ -7,7 +5,7 @@ local mason = {
 
 local lspconfig = {
   "neovim/nvim-lspconfig",
-  event = "LazyFile",
+  event = { "BufReadPre", "BufNewFile", "BufWritePre" },
   dependencies = {
     {
       "hasansujon786/nvim-navbuddy",

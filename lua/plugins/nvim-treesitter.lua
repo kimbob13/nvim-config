@@ -1,5 +1,3 @@
-require("util").lazy_file()
-
 -- keymaps for nvim-treesitter-textobjects
 -- You can use the capture groups defined in `textobjects.scm`
 
@@ -156,7 +154,7 @@ return {
   },
   {
     "nvim-treesitter/nvim-treesitter-context",
-    event = "LazyFile",
+    event = { "BufReadPre", "BufNewFile", "BufWritePre" },
     opts = {
       enable = true,
     },

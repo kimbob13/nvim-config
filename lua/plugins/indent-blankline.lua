@@ -1,8 +1,6 @@
-require("util").lazy_file()
-
 return {
   "lukas-reineke/indent-blankline.nvim",
-  event = "LazyFile",
+  event = { "BufReadPre", "BufNewFile", "BufWritePre" },
   main = "ibl",
   config = function()
     require("config.indent-blankline")

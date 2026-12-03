@@ -1,8 +1,6 @@
-require("util").lazy_file()
-
 return {
   "haringsrob/nvim_context_vt",
-  event = "LazyFile",
+  event = { "BufReadPre", "BufNewFile", "BufWritePre" },
   opts = {
     disable_virtual_lines = true,
   },
