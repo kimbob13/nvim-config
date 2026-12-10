@@ -1,6 +1,15 @@
 -----------------------------------------------------------
 ---- lsp config
 -----------------------------------------------------------
+local lua_workspace_library = { vim.env.VIMRUNTIME, "${3rd}/luv/library" }
+local plugins = require("lazy.core.config").plugins
+for _, name in ipairs({ "blink.cmp", "oil.nvim" }) do
+  local plugin = plugins[name]
+  if plugin then
+    lua_workspace_library[#lua_workspace_library + 1] = vim.fs.joinpath(plugin.dir, "lua")
+  end
+end
+
 local lsp_config = {
   clangd = {
     cmd = { "clangd", "--header-insertion=never" },
@@ -37,11 +46,7 @@ local lsp_config = {
         },
         workspace = {
           checkThirdParty = false,
-          library = {
-            vim.env.VIMRUNTIME,
-            "${3rd}/luv/library"
-            -- "${3rd}/busted/library"
-          }
+          library = lua_workspace_library,
         },
       },
     },

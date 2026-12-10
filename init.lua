@@ -1,7 +1,7 @@
 -----------------------------------------------------------
 ---- set options
 -----------------------------------------------------------
-local set = vim.opt
+local set = vim.o
 
 -- Tab size
 set.expandtab = true
@@ -13,8 +13,8 @@ set.smartindent = true
 set.mouse = "a"
 set.inccommand = ""
 -- popup comes from copilot-chat
-set.completeopt = { "menu", "menuone", "noselect", "popup" }
-set.fileformats = { "unix", "dos" }
+vim.opt.completeopt = { "menu", "menuone", "noselect", "popup" }
+vim.opt.fileformats = { "unix", "dos" }
 
 set.number = true
 set.relativenumber = true
