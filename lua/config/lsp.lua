@@ -182,22 +182,23 @@ end
 
 -- Use LspAttach autocommand to only map the following keys
 -- after the language server attaches to the current buffer
+local buffer_key = vim.fn.has("nvim-0.13") == 1 and "buf" or "buffer"
 vim.api.nvim_create_autocmd("LspAttach", {
   group = lsp_group,
   callback = function(ev)
     -- Buffer local mappings.
     -- See `:help vim.lsp.*` for documentation on any of the below functions
-    local opts = { buffer = ev.buf }
+    local opts = { [buffer_key] = ev.buf }
     vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
     vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
     vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
     vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
     vim.keymap.set("n", "<leader>df", function()
       preview_location(vim.lsp.buf.definition)
-    end, { buffer = ev.buf, desc = "Preview LSP definition" })
+    end, { [buffer_key] = ev.buf, desc = "Preview LSP definition" })
     vim.keymap.set("n", "gpi", function()
       preview_location(vim.lsp.buf.implementation)
-    end, { buffer = ev.buf, desc = "Preview LSP implementation" })
+    end, { [buffer_key] = ev.buf, desc = "Preview LSP implementation" })
     vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, opts)
     vim.keymap.set("n", "<space>wa", vim.lsp.buf.add_workspace_folder, opts)
     vim.keymap.set("n", "<space>wr", vim.lsp.buf.remove_workspace_folder, opts)

@@ -47,6 +47,11 @@ vim.api.nvim_create_autocmd("FocusGained", {
 -----------------------------------------------------------
 ---- lazy.nvim
 -----------------------------------------------------------
+-- Pinned plugins still use the old name for vim.nonnil.
+if vim.nonnil and vim.F then
+  vim.F.if_nil = vim.nonnil
+end
+
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
