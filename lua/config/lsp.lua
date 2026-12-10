@@ -1,14 +1,4 @@
 -----------------------------------------------------------
----- nvim-navic
------------------------------------------------------------
-local navic = require("nvim-navic")
-local on_attach = function(client, bufnr)
-  if client.server_capabilities.documentSymbolProvider then
-    navic.attach(client, bufnr)
-  end
-end
-
------------------------------------------------------------
 ---- lsp config
 -----------------------------------------------------------
 local lsp_config = {
@@ -84,7 +74,6 @@ local lsp_config = {
 vim.lsp.log.set_level("off")
 
 for server_name, server_opts in pairs(lsp_config) do
-  server_opts.on_attach = on_attach
   vim.lsp.config(server_name, server_opts)
 end
 
