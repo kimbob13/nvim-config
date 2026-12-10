@@ -32,23 +32,6 @@ local function mixed_indent()
   end
 end
 
-local function line_numbers()
-  local row, col = unpack(vim.api.nvim_win_get_cursor(0))
-  local total_lines = vim.api.nvim_buf_line_count(0)
-  local progress = math.floor((row / total_lines) * 100)
-
-  col = col + 1
-
-  local progress_str
-  if row == 1 then
-    progress_str = "Top "
-  else
-    progress_str = progress .. "%% "
-  end
-
-  return progress_str .. "\u{e0a1}:" .. row .. "/" .. total_lines .. "\u{2630} " .. "\u{e0a3}:" .. col
-end
-
 return {
   "nvim-lualine/lualine.nvim",
   event = { "BufReadPre", "BufNewFile", "BufWritePre" },
@@ -75,7 +58,6 @@ return {
         lualine_y = { 'encoding', 'fileformat', 'filetype' },
         lualine_z = {
           "searchcount", "location", "progress",
-          -- { line_numbers, separator = { left = "", right = "" }, right_padding = 2 },
         },
       },
       winbar = {
