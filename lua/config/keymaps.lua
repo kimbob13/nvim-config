@@ -29,11 +29,8 @@ map("<leader>lf", function()
   vim.cmd("edit")
 end, "LSP Server Force Restart")
 map("<leader>lh", function()
-  for _, client in pairs(vim.lsp.get_clients()) do
-    if client.server_capabilities.inlayHintProvider then
-      vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ 0 }), { 0 })
-    end
-  end
+  local filter = { bufnr = 0 }
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
 end, "Toggle Inlay Hints")
 map("<F8>", "<cmd>Navbuddy<cr>", "Navbuddy")
 map("<F6>", "<cmd>lsp restart clangd<cr>", "clangd restart")

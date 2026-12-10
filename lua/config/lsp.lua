@@ -131,7 +131,7 @@ local function preview_location(request)
       return
     end
 
-    local target = item.bufnr or vim.fn.bufadd(item.filename)
+    local target = (item.bufnr and item.bufnr > 0) and item.bufnr or vim.fn.bufadd(item.filename)
     vim.fn.bufload(target)
     local width = math.max(1, math.min(100, vim.api.nvim_win_get_width(win) - 2))
     local opts = vim.lsp.util.make_floating_popup_options(width, 16, {
@@ -141,7 +141,10 @@ local function preview_location(request)
     opts.height = math.max(1, opts.height)
     local preview = vim.api.nvim_open_win(target, true, opts)
     vim.wo[preview].foldenable = false
-    vim.api.nvim_win_set_cursor(preview, { item.lnum, item.col - 1 })
+    local line_count = vim.api.nvim_buf_line_count(target)
+    local lnum = math.max(1, math.min(item.lnum or 1, line_count))
+    local col = math.max(0, (item.col or 1) - 1)
+    vim.api.nvim_win_set_cursor(preview, { lnum, col })
     vim.api.nvim_win_call(preview, function()
       vim.cmd.normal({ "zt", bang = true })
     end)
@@ -154,6 +157,10 @@ local function preview_location(request)
         return
       end
 
+      if not list or not list.items or #list.items == 0 then
+        return
+      end
+
       if #list.items == 1 then
         open(list.items[1])
       else
@@ -161,7 +168,7 @@ local function preview_location(request)
           prompt = "Preview LSP location",
           format_item = function(item)
             local path = vim.fn.fnamemodify(item.filename, ":~:.")
-            return string.format("%s:%d: %s", path, item.lnum, vim.trim(item.text))
+            return string.format("%s:%d: %s", path, item.lnum, vim.trim(item.text or ""))
           end,
         }, open)
       end
